@@ -150,7 +150,8 @@
               ]
             },
             "legend": {
-              "orient": "top"
+              "orient": "top",
+              "labelLimit": 400
             }
           }
         },
