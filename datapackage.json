@@ -1,0 +1,173 @@
+{
+  "name": "eu-inflation-monthly",
+  "title": "Inflation in Europe, Monthly (HICP)",
+  "description": "Monthly consumer price inflation for every EU country, the euro area and other European countries (annual rates from 1997, price indices from 1996), for all items and five main groups (core, food, energy, goods, services), plus the date each of the 21 euro area members adopted the euro. Bulgaria's annual inflation dipped to 2.1% a month after it joined the euro in January 2026, then climbed to 6.0% by November, against 3.7% in the euro area.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 (Eurostat copyright notice for statistical data)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Harmonised index of consumer prices (HICP), ECOICOP ver.2, indices and rates of change, monthly data (prc_hicp_minr)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en"
+    },
+    {
+      "title": "European Central Bank, Our money: the euro area members and their adoption dates",
+      "path": "https://www.ecb.europa.eu/euro/intro/html/index.en.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "name": "inflation-monthly",
+      "path": "data/inflation-monthly.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo",
+            "type": "string",
+            "description": "Eurostat area code"
+          },
+          {
+            "name": "area",
+            "type": "string"
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the month"
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "All items; core (excluding energy, food, alcohol and tobacco); food (including alcohol and tobacco); energy; non-energy industrial goods; or services"
+          },
+          {
+            "name": "annual_rate_pct",
+            "type": "number",
+            "description": "Change in prices on the same month a year earlier, %"
+          },
+          {
+            "name": "index_2025",
+            "type": "number",
+            "description": "Price index, 2025 = 100"
+          },
+          {
+            "name": "flags",
+            "type": "string",
+            "description": "Eurostat observation flags: estimated, provisional, break in series, definition differs"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "date",
+          "category"
+        ]
+      }
+    },
+    {
+      "name": "euro-adoption",
+      "path": "data/euro-adoption.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo",
+            "type": "string"
+          },
+          {
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "name": "euro_adopted",
+            "type": "date",
+            "description": "Date the euro became the country's currency"
+          }
+        ],
+        "primaryKey": [
+          "geo"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "bulgaria-vs-euro-area",
+      "title": "Bulgaria's inflation fell after it joined the euro, then rose to 6%, well above the euro area",
+      "resources": [
+        "inflation-monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.category == 'All items' && (datum.geo == 'BG' || datum.geo == 'EA21') && datum.date >= '2024-01-01'"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%b %Y"
+            }
+          },
+          "y": {
+            "field": "annual_rate_pct",
+            "type": "quantitative",
+            "axis": {
+              "title": "Prices, % change on a year earlier"
+            }
+          },
+          "color": {
+            "field": "area",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Bulgaria",
+                "Euro area – 21 countries (from 2026)"
+              ],
+              "range": [
+                "#c2410c",
+                "#1d4ed8"
+              ]
+            },
+            "legend": {
+              "orient": "top"
+            }
+          }
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#555555",
+            "titleColor": "#555555",
+            "gridColor": "#e5e5e5"
+          }
+        }
+      }
+    }
+  ],
+  "status": "structured"
+}
