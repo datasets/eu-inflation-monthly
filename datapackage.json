@@ -112,7 +112,7 @@
         "height": 320,
         "transform": [
           {
-            "filter": "datum.category == 'All items' && (datum.geo == 'BG' || datum.geo == 'EA21') && datum.date >= '2024-01-01'"
+            "filter": "datum.category == 'All items' && (datum.geo == 'BG' || datum.geo == 'EA21') && year(toDate(datum.date)) >= 2024"
           }
         ],
         "mark": {
