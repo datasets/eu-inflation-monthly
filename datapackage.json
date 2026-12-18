@@ -1,7 +1,7 @@
 {
   "name": "eu-inflation-monthly",
   "title": "Inflation in Europe, Monthly (HICP)",
-  "description": "Monthly consumer price inflation for every EU country, the euro area and other European countries (annual rates from 1997, price indices from 1996), for all items and five main groups (core, food, energy, goods, services), plus the date each of the 21 euro area members adopted the euro. Bulgaria's annual inflation dipped to 2.1% a month after it joined the euro in January 2026, then climbed to 6.0% by November, against 3.7% in the euro area.",
+  "description": "Bulgaria's annual inflation dipped to 2.1% a month after it joined the euro in January 2026, then climbed to 6.0% by November, against 3.7% in the euro area. Monthly consumer price inflation (HICP) for every EU country, the euro area and other European countries since 1997, for all items and five main groups, plus the date each euro area member adopted the euro.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -145,8 +145,8 @@
                 "Euro area – 21 countries (from 2026)"
               ],
               "range": [
-                "#c2410c",
-                "#1d4ed8"
+                "#111827",
+                "#8b929d"
               ]
             },
             "legend": {
